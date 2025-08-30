@@ -1,0 +1,53 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rutas de Emergencia — Guayaquil (Floyd–Warshall)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f6f8fb;margin:0}
+    .panel{max-width:520px;background:#fff;margin:16px;padding:16px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+    .btn{background:#0ea5e9;color:#fff;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .row{display:flex;gap:12px;align-items:center}
+    label{font-size:14px;color:#111827;margin-top:12px;display:block}
+    input,select{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px}
+    #map{height:520px;margin:16px;border-radius:12px;overflow:hidden}
+    .header{background:#0f172a;color:#fff;padding:14px 18px;border-radius:12px;margin:16px;display:flex;justify-content:space-between;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div><b>Rutas de Emergencia — Guayaquil (Floyd–Warshall)</b></div>
+    <button id="btnInit" class="btn">Preparar red</button>
+  </div>
+
+  <div class="panel">
+    <label>Origen (nombre de referencia)</label>
+    <div class="row">
+      <select id="origenSelect"></select>
+      <button id="btnGeo" class="btn">Usar mi ubicación</button>
+    </div>
+
+    <label>O ingresa lat/lon:</label>
+    <div class="row">
+      <input id="lat" placeholder="lat" />
+      <input id="lon" placeholder="lon" />
+    </div>
+
+    <label>Tipo de servicio</label>
+    <select id="tipo"></select>
+
+    <label>Cantidad de resultados</label>
+    <input id="k" type="number" value="3" />
+
+    <div style="margin-top:14px"><button id="btnBuscar" class="btn" disabled>Buscar</button></div>
+  </div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/assets/main.js"></script>
+</body>
+</html>
